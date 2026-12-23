@@ -1,7 +1,12 @@
-/* Ingles em Frente - teste controlado de atualizacao PWA 0.5.1
-   Publicar sw.js e pwa.js no mesmo commit. */
-const CACHE_VERSION = 'ief-core-0.5.1';
-const SHELL = ['./', './index.html', './styles.css', './curriculum.js', './engine.js', './pwa.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+/* Inglês em Frente • Cache PWA 0.5.2
+ * Mantenha esta lista sincronizada com os scripts do index.html.
+ */
+const CACHE_VERSION = 'ief-core-0.5.2';
+const SHELL = [
+  './', './index.html', './styles.css', './curriculum.js',
+  './a11-04.js', './engine.js', './pwa.js',
+  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'
+];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(SHELL)));
 });
@@ -23,7 +28,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(req).then(response => {
       if (response.ok) {
         const clone = response.clone();
-        event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put('./index.html', clone)));
+        event.waitUntil(caches.open(CACHE_VERSION).then(c => c.put('./index.html', clone)));
       }
       return response;
     }).catch(() => caches.match('./index.html')));
@@ -34,7 +39,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
     if (response.ok) {
       const clone = response.clone();
-      event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put(req, clone)));
+      event.waitUntil(caches.open(CACHE_VERSION).then(c => c.put(req, clone)));
     }
     return response;
   })));
