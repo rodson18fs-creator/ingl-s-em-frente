@@ -1,6 +1,20 @@
-/* Inglês em Frente • Instalação opcional e atualizações do aplicativo */
+/* Ingles em Frente - controle de instalacao e atualizacao, teste 0.5.1 */
 (() => {
   'use strict';
+  // Sinal visual pequeno e reversivel, sem alterar aulas ou dados.
+  function showVersion() {
+    if (document.getElementById('ief-update-test-indicator')) return;
+    const tag = document.createElement('span');
+    tag.id = 'ief-update-test-indicator';
+    tag.textContent = 'PWA 0.5.1';
+    tag.title = 'Teste de atualizacao do aplicativo instalado';
+    tag.style.cssText = 'display:inline-block;margin:8px 0;padding:4px 9px;border-radius:20px;background:#e4f5ed;color:#0c8069;border:1px solid #a9dacc;font:700 11px/1.5 system-ui,sans-serif';
+    const foot = document.querySelector('footer');
+    if (foot) foot.appendChild(tag);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showVersion, {once: true});
+  else showVersion();
+  // Instalacao e updates so funcionam em origem segura (HTTPS ou localhost).
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
   let pendingInstall = null;
   let refreshing = false;
@@ -20,19 +34,19 @@
     msg.textContent = text; btn.textContent = caption; btn.onclick = action;
     banner.style.display = 'flex';
   }
-  function currentWorker() { return reg && reg.waiting; }
+  function waiting() { return reg && reg.waiting; }
   function offerUpdate() {
-    if (updateShown || !navigator.serviceWorker.controller || !currentWorker()) return;
+    if (updateShown || !navigator.serviceWorker.controller || !waiting()) return;
     updateShown = true;
-    show('Uma versão nova do Inglês em Frente está disponível. Salve suas respostas antes de atualizar.', 'Atualizar', () => {
+    show('Nova versao do Ingles em Frente disponivel. Termine e salve suas respostas antes de atualizar.', 'Atualizar', () => {
       banner.style.display = 'none';
-      const worker = currentWorker();
-      if (worker) worker.postMessage({type: 'SKIP_WAITING'});
+      const worker = waiting();
+      if (worker) worker.postMessage({type:'SKIP_WAITING'});
     });
   }
   function monitor(registration) {
     reg = registration;
-    if (reg.waiting) offerUpdate();
+    if (registration.waiting) offerUpdate();
     registration.addEventListener('updatefound', () => {
       const worker = registration.installing;
       if (!worker) return;
@@ -46,22 +60,15 @@
   });
   navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(r => {
     monitor(r);
-    // Verifique a existência de atualização ao abrir a interface.
     r.update().catch(() => {});
   }).catch(() => {});
   window.addEventListener('beforeinstallprompt', ev => {
-    ev.preventDefault();
-    pendingInstall = ev;
+    ev.preventDefault(); pendingInstall = ev;
     if (updateShown) return;
-    show('Instale o Inglês em Frente para abrir como aplicativo independente.', 'Instalar', async () => {
+    show('Instale o Ingles em Frente para abrir como aplicativo independente.', 'Instalar', async () => {
       banner.style.display = 'none';
-      if (pendingInstall) {
-        await pendingInstall.prompt();
-        pendingInstall = null;
-      }
+      if (pendingInstall) { await pendingInstall.prompt(); pendingInstall = null; }
     });
   });
-  window.addEventListener('appinstalled', () => {
-    pendingInstall = null; banner.style.display = 'none';
-  });
+  window.addEventListener('appinstalled', () => { pendingInstall = null; banner.style.display = 'none'; });
 })();
