@@ -1,0 +1,34 @@
+/* Inglês em Frente 0.5.4 | Aula 5: Perguntas e informações pessoais */
+(function(){
+'use strict';
+const course=window.IEF_CURRICULUM;
+if(!Array.isArray(course)){console.error('[IEF] curriculum.js não carregado');return;}
+if(course.some(x=>x.id==='a11-personal-questions'))return;
+const c=(question,options,correct,feedback)=>({kind:'choice',question,options,correct,feedback});
+const o=(question,tokens,correct,feedback)=>({kind:'order',question,tokens,correct,feedback});
+const w=(question,criteria,example)=>({kind:'write',question,criteria,example});
+const s=(question,target)=>({kind:'speech',question,target});
+const st=(id,title,category,context,tips,task,extra={})=>({id,title,category,context,tips,task,...extra});
+course.push({id:'a11-personal-questions',unit:'A1.1',title:'Perguntas simples e informações pessoais',objective:'Perguntar e responder nome, origem e informações básicas com naturalidade, respeitando o contexto.',stages:[
+ st('scene','Uma nova pessoa no curso','OBSERVE A SITUAÇÃO','Você chegou a uma turma nova. Sofia conversa com um colega e demonstra interesse sem fazer perguntas demais. Leia o diálogo e identifique como a conversa começa e continua.',[
+ 'What is your name? pergunta o nome. My name is... é uma resposta completa.','Where are you from? pergunta a origem. I am from... informa o país ou cidade.','Perguntas pessoais são convites à conversa: o outro pode preferir não responder.'],c('Qual pergunta pede a origem de uma pessoa?',['How are you?','Where are you from?','What is your name?'],1,'Where are you from? pergunta de onde a pessoa é.'),{dialogue:[['Sofia','Hi! What is your name?','Oi! Qual é o seu nome?'],['Leo','My name is Leo. And you?','Meu nome é Leo. E você?'],['Sofia','I’m Sofia. Where are you from?','Sou Sofia. De onde você é?'],['Leo','I’m from Brazil.','Sou do Brasil.']]}),
+ st('meaning','Perguntas com intenção','ENTENDA ANTES DE RESPONDER','Uma pergunta bem escolhida depende do que você quer descobrir. Nome, origem e bem-estar são informações diferentes.',[
+ 'What is your name? = Qual é o seu nome?','Where are you from? = De onde você é?','How are you? = Como você está?','And you? devolve uma pergunta no contexto, sem repeti-la inteira.'],c('Você quer saber o nome do colega. O que diz?',['Where are you from?','What is your name?','How old are you?'],1,'What is your name? é a pergunta apropriada.'),{vocab:[['What is your name?','Qual é o seu nome?','Nome'],['Where are you from?','De onde você é?','Origem'],['How are you?','Como você está?','Bem-estar'],['And you?','E você?','Reciprocidade']]}),
+ st('listening','Escute e identifique','COMPREENSÃO AUDITIVA','Ouça uma pergunta feita por uma colega. Em vez de traduzir palavra por palavra, identifique qual informação ela deseja.',[
+ 'A palavra where aponta para lugar ou origem.','Ouça novamente se necessário, mas tente identificar a intenção primeiro.'],c('Qual informação a pessoa quer descobrir?',['O nome.','A origem.','O horário.'],1,'Where are you from? pede a origem.'),{audio:'Hello! Where are you from?'}),
+ st('order-name','Monte a pergunta','ORDEM DAS PALAVRAS','Em perguntas com what e where, a ordem das palavras importa. Compare What is your name? com My name is Ana.',[
+ 'Em What is your name?, o verbo is vem antes de your name.','A pergunta termina com ponto de interrogação na escrita.'],o('Organize uma pergunta para descobrir o nome.',['name?','What','your','is'],['What','is','your','name?'],'What is your name? é a sequência correta.')),
+ st('origin','Respostas de origem','USO EM CONTEXTO','Ao responder de onde você é, pode mencionar seu país ou cidade. Não confunda I am from com I live in: origem e residência podem ser diferentes.',[
+ 'I’m from Brazil. = Sou do Brasil.','I live in Brazil. = Moro no Brasil.','A forma I’m é uma contração natural de I am.'],c('Uma pessoa pergunta “Where are you from?”. Qual resposta atende à pergunta?',['I’m fine, thanks.','My name is Ana.','I’m from Brazil.'],2,'I’m from Brazil. informa origem.'),{audio:'Where are you from? I am from Brazil.'}),
+ st('repair','Quando você não entende','ESTRATÉGIA DE COMUNICAÇÃO','Nem sempre você compreenderá uma pergunta na primeira vez. Em vez de adivinhar, peça para a pessoa repetir.',[
+ 'Sorry, could you repeat that, please? é uma forma educada de pedir repetição.','Não é necessário entender tudo para manter uma conversa.','Pedir esclarecimento é uma habilidade de comunicação, não um fracasso.'],c('Você não entendeu uma pergunta. Qual reação é mais adequada?',['Goodbye!','Could you repeat that, please?','I’m from Brazil.'],1,'Pedir repetição mantém a conversa e evita respostas fora de contexto.'),{audio:'Sorry, could you repeat that, please?'}),
+ st('speak','Sua vez de perguntar','PRODUÇÃO ORAL','Imagine que está conhecendo alguém em uma atividade do curso. Treine uma pergunta clara e educada.',[
+ 'Escute o modelo e fale no seu ritmo.','Nesta versão, a atividade oral não gera nota real de fluência ou precisão.'],s('Diga em inglês: Qual é o seu nome?','What is your name?'),{audio:'What is your name?'}),
+ st('write','Responda com suas palavras','PRODUÇÃO ESCRITA','Você está preenchendo sua apresentação em uma turma internacional. Escreva uma frase simples informando seu nome.',[
+ 'Você pode usar My name is...','Não precisa informar dados pessoais verdadeiros; pode usar um nome fictício.','A correção automática ainda é baseada em regras simples.'],w('Escreva em inglês uma frase informando seu nome.',['name'],'My name is Alex.')),
+ st('dialogue','Conversa que continua','DIÁLOGO GUIADO','Sofia acabou de dizer: “My name is Sofia. And you?” A conversa só avança se você responder à pergunta feita.',[
+ 'And you? devolve a pergunta ao interlocutor.','Uma resposta completa pode começar com My name is...'],c('Qual resposta mantém o diálogo coerente?',['My name is Alex.','I’m from Brazil.','Good night.'],0,'O contexto pede seu nome, não sua origem nem uma despedida.'),{dialogue:[['Sofia','My name is Sofia. And you?','Meu nome é Sofia. E você?'],['Você','My name is Alex.','Meu nome é Alex.']]}),
+ st('mission','Missão: primeiro contato','MISSÃO FINAL','Você participa de um encontro de estudantes. Precisa iniciar uma conversa, descobrir a origem da outra pessoa e responder quando perguntarem seu nome.',[
+ 'Comece com um cumprimento e respeite o ritmo da outra pessoa.','Pergunte a origem com Where are you from?','Se não entender, peça repetição.','O objetivo é comunicar-se, não recitar um roteiro perfeito.'],c('Qual sequência é mais natural para iniciar essa conversa?',['Goodbye. / Thank you. / Sorry.','Hello! / What is your name? / Where are you from?','I’m fine. / Good night. / Please.'],1,'Cumprimento, nome e origem formam uma sequência coerente para um primeiro contato.'),{audio:'Hello! My name is Sofia. What is your name? Where are you from?'})
+]});
+})();

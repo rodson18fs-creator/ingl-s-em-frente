@@ -3,7 +3,7 @@
    Futuras aulas podem ser listadas aqui, sem editar index.html. */
 (function () {
   'use strict';
-  const lessons = ['a11-04.js'];
+  const lessons = ['a11-04.js', 'a11-05.js'];
   if (document.readyState !== 'loading') {
     console.error('[IEF] modules.js precisa carregar durante o parse do HTML, antes de engine.js.');
     return;
