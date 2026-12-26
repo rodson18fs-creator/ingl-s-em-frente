@@ -1,7 +1,7 @@
 /* Inglês em Frente • Cache PWA 0.5.2
  * Mantenha esta lista sincronizada com os scripts do index.html.
  */
-const CACHE_VERSION = const CACHE_VERSION = 'ief-core-0.6.0';
+const CACHE_VERSION ='ief-core-0.6.0';
 const SHELL = [
   './', './index.html', './styles.css', './curriculum.js',
   './a11-04.js', './modules.js', './a11-05.js', './pedagogy.js', './olhar-visual.js', './engine.js', './pwa.js',
