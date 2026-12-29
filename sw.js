@@ -2,7 +2,7 @@
  * Arquivos de código: rede primeiro, cache como alternativa offline.
  * Progresso localStorage não é alterado pelo service worker.
  */
-const CACHE_VERSION = 'ief-core-0.6.7';
+const CACHE_VERSION = 'ief-core-0.6.8';
 const SHELL = [
   './', './index.html', './styles.css', './curriculum.js',
   './a11-04.js', './modules.js', './a11-05.js', './pedagogy.js',
