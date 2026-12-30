@@ -2,14 +2,15 @@
  * Arquivos de código: rede primeiro, cache como alternativa offline.
  * Progresso localStorage não é alterado pelo service worker.
  */
-const CACHE_VERSION = 'ief-core-0.7.0';
+const CACHE_VERSION = 'ief-core-0.8.0';
 const SHELL = [
   './', './index.html', './styles.css', './curriculum.js',
   './a11-04.js', './modules.js', './a11-05.js', './pedagogy.js',
   './olhar-visual.js', './engine.js', './pwa.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './pratica-extra.js', './recuperacao.js', './concursos.js',
-  './concursos-aula02.js', './concursos-aula03.js', './concursos-navegacao.js', './concursos-aula04.js', './concursos-modulo1-extra.js'
+  './concursos-aula02.js', './concursos-aula03.js', './concursos-navegacao.js', './concursos-aula04.js', 
+  './concursos-modulo1-extra.js', './concursos-modulo2.js'
 ];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {
